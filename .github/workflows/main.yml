@@ -8,11 +8,13 @@ jobs:
   build:
     runs-on: ubuntu-slim
 
-steps:
-  - uses: actions/checkout@v4
-  - name: one liner code 
-    run: echo Hi I am Anirudh Hegde
+    steps:
+        - uses: actions/checkout@v4
+      
+        - name: one liner code 
+          run: echo Hi I am Anirudh Hegde
 
-  - name: multi-line-code 
-    run: echo I am a Devops Engineer at google
+        - name: multi-line-code 
+          run: 
+            echo I am a Devops Engineer at google
   
