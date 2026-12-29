@@ -33,7 +33,7 @@ jobs:
         run: docker build -t myapp:v1 .
              docker save myapp:v1 | gzip > myapp.tar.gz
       - name: test
-        run: echo" HI Everyone"
+        run: echo " HI Everyone"
       - name: deploy
         run: echo " I am Anirudh Hegde"
       
