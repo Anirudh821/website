@@ -20,7 +20,7 @@ jobs:
         run: docker build -t myapp:v1 .
 
       - name: iamge_save
-        run: docker save myapp:v1 | gzip myapp.tar.gz
+        run: docker save myapp:v1 | gzip > myapp.tar.gz
 
       - name: upload artifact
         uses: actions/upload-artifact@v7
