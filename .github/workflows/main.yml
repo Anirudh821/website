@@ -1,4 +1,4 @@
-name: good_progress
+name: onestepahead
 
 on: 
   push:
@@ -7,29 +7,34 @@ on:
   pull_request:
     branches:
       - main
+      
 
 jobs:
-  docker_build:
+  codeql-analysys:
     runs-on: ubuntu-latest
-
+    permissions: 
+      contents: read
+      security-events: write
     steps:
-      - name: code_checkout
-        uses: actions/checkout@v7
+      - uses: actions/checkout@v7
 
-      - name: docker_build
-        run: docker build -t myapp:v1 .
-
-      - name: iamge_save
-        run: docker save myapp:v1 | gzip > myapp.tar.gz
-
-      - name: upload artifact
-        uses: actions/upload-artifact@v7
+      - name: initialize the codeQL
+        uses: github/codeql-action/init@v3
         with:
-          name: saved image
-          path: myapp.tar.gz
+          languages: python
+      - uses: github/codeql-action/analyze@v3
+  docker-build:
+    needs: codeql-analysys
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
 
-      - name: docker test
-        run: echo " I built my first pipelibe"
-
-      - name: docker deploy
-        run: echo " I will do this using ArgoCD"
+      - name: docker_build and save image
+        run: docker build -t myapp:v1 .
+             docker save myapp:v1 | gzip > myapp.tar.gz
+      - name: test
+        run: echo" HI Everyone"
+      - name: deploy
+        run: echo " I am Anirudh Hegde"
+      
+      
