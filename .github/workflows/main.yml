@@ -12,6 +12,9 @@ on:
 jobs:
   codeql-analysys:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
     permissions: 
       contents: read
       security-events: write
