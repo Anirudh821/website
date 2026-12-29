@@ -1,20 +1,35 @@
-name: CI
+name: good_progress
 
-on:
-  push: 
-    branches: ["main"]
+on: 
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
 
 jobs:
-  build:
-    runs-on: ubuntu-slim
+  docker_build:
+    runs-on: ubuntu-latest
 
     steps:
-        - uses: actions/checkout@v4
-      
-        - name: one liner code 
-          run: echo Hi I am Anirudh Hegde
+      - name: code_checkout
+        uses: actions/checkout@v7
 
-        - name: multi-line-code 
-          run: 
-            echo I am a Devops Engineer at google
-  
+      - name: docker_build
+        run: docker build -t myapp:v1 .
+
+      - name: iamge_save
+        run: docker save myapp:v1 | gzip myapp.tar.gz
+
+      - name: upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: saved image
+          path: myapp.tar.gz
+
+      - name: docker test
+        run: echo " I built my first pipelibe"
+
+      - name: docker deploy
+        run: echo " I will do this using ArgoCD"
