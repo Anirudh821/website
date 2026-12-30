@@ -3,45 +3,26 @@ name: onestepahead
 on: 
   push:
     branches:
-      - main
+      - master
   pull_request:
     branches:
       - main
       
-permissions: 
-  contents: read
 jobs:
-  codeql-analysys:
+  build:
     runs-on: ubuntu-latest
-    permissions: 
-      contents: read
-      security-events: write
-    strategy:
-        matrix:
-          language: [python, actions]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     steps:
-      - uses: actions/checkout@v7
+      - name: execute code
+        run: echo " pipeline running"
+      - name: failure
+        if: failure()
+        run: echo " please check the pipeline"
+      
+        
 
-      - name: initialize the codeQL
-        uses: github/codeql-action/init@v4
-        with:
-          languages: ${{ matrix.language }}
-      - uses: github/codeql-action/analyze@v4
-        with:
-          category: "/language:${{ matrix.language }}"
-  docker-build:
-    needs: codeql-analysys
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-
-      - name: docker_build and save image
-        run: |
-             docker build -t myapp:v1 .
-             docker save myapp:v1 | gzip > myapp.tar.gz
-      - name: test
-        run: echo " HI Everyone"
-      - name: deploy
-        run: echo " I am Anirudh Hegde"
+      
+  
+   
       
       
